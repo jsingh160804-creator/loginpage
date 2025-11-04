@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Invoice with GST</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: #f5f6fa;
+      margin: 0;
+      padding: 30px;
+    }
+
+    .container {
+      max-width: 900px;
+      background: #fff;
+      margin: auto;
+      padding: 30px 40px;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    h1 {
+      text-align: center;
+      color: #2d3436;
+      margin-bottom: 20px;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 30px;
+      border-bottom: 2px solid #74b9ff;
+      padding-bottom: 10px;
+    }
+
+    .header div {
+      font-size: 14px;
+      color: #636e72;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+
+    th, td {
+      padding: 12px;
+      border: 1px solid #dcdde1;
+      text-align: left;
+    }
+
+    th {
+      background-color: #74b9ff;
+      color: white;
+      text-transform: uppercase;
+    }
+
+    tr:nth-child(even) {
+      background: #f1f2f6;
+    }
+
+    .summary-table {
+      margin-top: 20px;
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .summary-table th, .summary-table td {
+      padding: 10px;
+      text-align: right;
+      border: 1px solid #dcdde1;
+    }
+
+    .summary-table th {
+      background: #0984e3;
+      color: white;
+      text-align: right;
+    }
+
+    .buttons {
+      text-align: center;
+      margin-top: 30px;
+    }
+
+    .buttons button {
+      background: #0984e3;
+      border: none;
+      color: white;
+      padding: 10px 20px;
+      margin: 5px;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .buttons button:hover {
+      background: #74b9ff;
+    }
+
+    /* Print Styles */
+    @media print {
+      body {
+        background: white;
+      }
+      .buttons {
+        display: none; /* hide buttons during print */
+      }
+      .container {
+        box-shadow: none;
+        border: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>🧾 Invoice / Bill Report (with GST)</h1>
+
+    <div class="header">
+      <div>
+        <strong>Company:</strong> Tech Solutions Pvt. Ltd.<br>
+        <strong>Address:</strong> 123 MG Road, Mumbai<br>
+        <strong>Phone:</strong> +91 98765 43210
+      </div>
+      <div>
+        <strong>Invoice No:</strong> INV-2025-002<br>
+        <strong>Date:</strong> 24 Oct 2025<br>
+        <strong>Customer:</strong> Rahul Sharma
+      </div>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Item</th>
+          <th>Qty</th>
+          <th>Price (₹)</th>
+          <th>Total (₹)</th>
+          <th>GST (18%)</th>
+          <th>Total + GST (₹)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Laptop</td>
+          <td>1</td>
+          <td>80,000</td>
+          <td>80,000</td>
+          <td>14,400</td>
+          <td>94,400</td>
+        </tr>
+        <tr>
+          <td>Mouse</td>
+          <td>2</td>
+          <td>1,500</td>
+          <td>3,000</td>
+          <td>540</td>
+          <td>3,540</td>
+        </tr>
+        <tr>
+          <td>Keyboard</td>
+          <td>1</td>
+          <td>2,500</td>
+          <td>2,500</td>
+          <td>450</td>
+          <td>2,950</td>
+        </tr>
+        <tr>
+          <td>Monitor</td>
+          <td>1</td>
+          <td>12,000</td>
+          <td>12,000</td>
+          <td>2,160</td>
+          <td>14,160</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <table class="summary-table">
+      <tr>
+        <td><strong>Subtotal:</strong></td>
+        <td>₹97,500</td>
+      </tr>
+      <tr>
+        <td><strong>Total GST (18%):</strong></td>
+        <td>₹17,550</td>
+      </tr>
+      <tr>
+        <th>Grand Total (Incl. GST):</th>
+        <th>₹1,15,050</th>
+      </tr>
+    </table>
+
+    <div class="buttons">
+      <button onclick="window.print()">🖨 Print Bill</button>
+      <button>📄 Export PDF</button>
+      <button>📊 Export CSV</button>
+    </div>
+  </div>
+
+</body>
+</html>
